@@ -27,7 +27,8 @@ def overview(risk: Literal["low", "medium", "high"] | None = None, type: Literal
         "total": len(state),
         "risk_counts": {level: int(counts.get(level, 0)) for level in ("low", "medium", "high")},
         "high_risk_share": round(float((state["risk"] == "high").mean()), 4),
-        "machines": shown.sort_values("probability", ascending=False).to_dict("records"),
+        # Highest risk first; equal risk in machine order, so the list does not jump
+        "machines": shown.sort_values(["probability", "machine_id"], ascending=[False, True]).to_dict("records"),
     }
 
 

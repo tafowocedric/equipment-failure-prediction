@@ -1,0 +1,93 @@
+[
+  {
+    "test": "Т-1",
+    "description": "Загрузка файла AI4I: сводка показывает 10 000 строк и число отказов.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.06
+  },
+  {
+    "test": "Т-2",
+    "description": "Файл с ошибками: понятное сообщение, приложение продолжает работать.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.01
+  },
+  {
+    "test": "Т-3",
+    "description": "Обучение: не меньше 3 моделей с precision, recall, F1, ROC-AUC, лучшая сохранена.",
+    "passed": true,
+    "error": null,
+    "seconds": 7.79
+  },
+  {
+    "test": "Т-4",
+    "description": "Выбранная модель на тестовых данных: recall >= 0,80 и ROC-AUC >= 0,90.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.01
+  },
+  {
+    "test": "Т-5",
+    "description": "Нормальные показания: низкий риск быстрее чем за 1 секунду.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.03
+  },
+  {
+    "test": "Т-6",
+    "description": "Изношенный станок (износ 225 мин, момент 65 Н·м): высокий риск и предупреждение.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.01
+  },
+  {
+    "test": "Т-7",
+    "description": "CSV на 10 000 строк: риск рассчитан для всех строк.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.23
+  },
+  {
+    "test": "Т-8",
+    "description": "Дашборд: станки с уровнем риска, графики датчиков открываются.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.08
+  },
+  {
+    "test": "Т-9",
+    "description": "Несколько прогнозов: история показывает дату, показания и риск.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.03
+  },
+  {
+    "test": "Т-10",
+    "description": "Неверный ввод (пустое поле, отрицательные обороты): сообщение, без сбоя.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.01
+  },
+  {
+    "test": "Т-11",
+    "description": "Все тексты на русском: ответы сервера по умолчанию на русском.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.01
+  },
+  {
+    "test": "Т-12",
+    "description": "Перезапуск: история и модель сохраняются.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.95
+  },
+  {
+    "test": "Т-13",
+    "description": "Фильтр по уровню риска работает.",
+    "passed": true,
+    "error": null,
+    "seconds": 0.02
+  }
+]

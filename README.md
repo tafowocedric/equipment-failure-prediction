@@ -27,3 +27,4 @@ Linux / macOS:
 
 Then open http://localhost:4173. The API docs are at http://127.0.0.1:8000/docs.
 Each folder's README explains how to run it on its own.
+A short guide in Russian: [README_RU.md](README_RU.md).
