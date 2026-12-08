@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS predictions (
     torque_nm REAL NOT NULL,
     tool_wear_min REAL NOT NULL,
     probability REAL NOT NULL,
-    risk TEXT NOT NULL
+    risk TEXT NOT NULL,
+    source TEXT NOT NULL
 )
 """
 
@@ -36,28 +37,48 @@ def connect():
         conn.close()
 
 
-def save_prediction(reading: dict, probability: float, risk: str) -> int:
-    row = {
-        **reading,
-        "created_at": datetime.now().isoformat(timespec="seconds"),
-        "probability": probability,
-        "risk": risk,
-    }
-    columns = ", ".join(row)
-    marks = ", ".join(f":{name}" for name in row)
+COLUMNS = [
+    "created_at",
+    "machine_id",
+    "type",
+    "air_temp_k",
+    "process_temp_k",
+    "rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "probability",
+    "risk",
+    "source",
+]
+
+
+def save_predictions(rows: list[dict], source: str) -> None:
+    """Save many predictions at once; source is "manual" (form) or "batch" (CSV)."""
+    now = datetime.now().isoformat(timespec="seconds")
+    records = [{"machine_id": None, **row, "created_at": now, "source": source} for row in rows]
+    marks = ", ".join(f":{name}" for name in COLUMNS)
 
     with connect() as conn:
-        cursor = conn.execute(f"INSERT INTO predictions ({columns}) VALUES ({marks})", row)
-    return cursor.lastrowid
+        conn.executemany(f"INSERT INTO predictions ({', '.join(COLUMNS)}) VALUES ({marks})", records)
 
 
-def get_history(machine_id: str | None = None, limit: int = 1000) -> list[dict]:
-    """Newest first, optionally for one machine only."""
-    query = "SELECT * FROM predictions"
-    params: list = []
+def save_prediction(reading: dict, probability: float, risk: str) -> None:
+    save_predictions([{**reading, "probability": probability, "risk": risk}], "manual")
+
+
+def get_history(machine_id: str | None = None, source: str | None = None, limit: int = 1000) -> list[dict]:
+    """Newest first, optionally for one machine or one source only."""
+    filters, params = [], []
     if machine_id:
-        query += " WHERE machine_id = ?"
+        filters.append("machine_id = ?")
         params.append(machine_id)
+    if source:
+        filters.append("source = ?")
+        params.append(source)
+
+    query = "SELECT * FROM predictions"
+    if filters:
+        query += " WHERE " + " AND ".join(filters)
     query += " ORDER BY id DESC LIMIT ?"
     params.append(limit)
 

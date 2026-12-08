@@ -52,3 +52,14 @@ def test_export_csv_in_russian():
 def test_empty_history():
     assert client.get("/history").json() == []
     assert client.get("/history/export").status_code == 200
+
+
+@needs_model
+def test_batch_predictions_saved_with_source():
+    text = "machine_id,type,air_temp_k,process_temp_k,rpm,torque_nm,tool_wear_min\nСтанок-05,M,300,310,1500,40,100\nСтанок-06,L,302,311,1300,65,225\n"
+    client.post("/predict/batch", files={"file": ("data.csv", text.encode())})
+    client.post("/predict", json={**NORMAL, "machine_id": "Станок-07"})
+
+    batch = client.get("/history", params={"source": "batch"}).json()
+    assert sorted(i["machine_id"] for i in batch) == ["Станок-05", "Станок-06"]
+    assert len(client.get("/history", params={"source": "manual"}).json()) == 1

@@ -52,3 +52,4 @@ class HistoryItem(BaseModel):
     tool_wear_min: float
     probability: float
     risk: str
+    source: str
