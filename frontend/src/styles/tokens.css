@@ -33,31 +33,32 @@
   --space-7: 3rem;
   --sidebar: 15.5rem;
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --surface-2: #2c2c2e;
-    --material: rgba(28, 28, 30, 0.72);
-    --text: #f5f5f7;
-    --text-2: #a1a1a6;
-    --text-3: #6e6e73;
-    --line: rgba(255, 255, 255, 0.1);
-    --accent: #2997ff;
-    --accent-soft: rgba(41, 151, 255, 0.16);
-    --low: #30d158;
-    --medium: #ffb340;
-    --high: #ff6961;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-l: 0 10px 40px rgba(0, 0, 0, 0.6);
-  }
+/* Chosen with the theme switch (lib/theme.ts) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --material: rgba(28, 28, 30, 0.72);
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --text-3: #6e6e73;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --low: #30d158;
+  --medium: #ffb340;
+  --high: #ff6961;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-l: 0 10px 40px rgba(0, 0, 0, 0.6);
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root {
+  :root,
+  :root[data-theme='dark'] {
     --material: var(--surface);
   }
 }
