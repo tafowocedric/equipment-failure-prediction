@@ -38,3 +38,18 @@ class BatchPrediction(BaseModel):
     risk_counts: dict[str, int]
     high_risk_share: float
     results: list[dict]
+
+
+class HistoryItem(BaseModel):
+    id: int
+    created_at: str
+    machine_id: str | None
+    type: str
+    air_temp_k: float
+    process_temp_k: float
+    rpm: float
+    torque_nm: float
+    tool_wear_min: float
+    probability: float
+    risk: str
+    source: str
