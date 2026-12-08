@@ -6,6 +6,7 @@ import { pageEnter, springFast } from '../lib/motion'
 import styles from './Layout.module.css'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ServerStatus } from './ServerStatus'
+import { ThemeSwitch } from './ThemeSwitch'
 
 // Labels come from L.nav in the same order
 const NAV = [
@@ -45,7 +46,10 @@ export function Layout() {
           ))}
         </ul>
         <div className={styles.footer}>
-          <LanguageSwitch />
+          <div className={styles.switches}>
+            <LanguageSwitch />
+            <ThemeSwitch />
+          </div>
           <ServerStatus />
         </div>
       </nav>

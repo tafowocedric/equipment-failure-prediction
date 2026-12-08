@@ -1,11 +1,12 @@
 import { motion } from 'motion/react'
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import { springFast } from '../lib/motion'
 import styles from './Segmented.module.css'
 
 interface Option<T> {
   value: T
-  label: string
+  label: ReactNode
+  title?: string
 }
 
 interface Props<T> {
@@ -25,6 +26,8 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
           key={option.value}
           role="radio"
           aria-checked={option.value === value}
+          aria-label={option.title}
+          title={option.title}
           className={styles.option}
           onClick={() => onChange(option.value)}
         >
