@@ -1,0 +1,37 @@
+.group {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.option {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.option[aria-checked='true'] {
+  color: var(--text);
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.text {
+  position: relative;
+}
