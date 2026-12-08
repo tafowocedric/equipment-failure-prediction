@@ -24,9 +24,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(serverDown())
   }
 
-  if (response.ok) return response.json() as Promise<T>
-  // The proxy answers 5xx without JSON when the backend is stopped
-  const body = await response.json().catch(() => null)
+  // HTML instead of JSON means /api did not reach the backend (no proxy)
+  const isJson = response.headers.get('content-type')?.includes('application/json')
+  if (response.ok && isJson) return response.json() as Promise<T>
+  const body = isJson ? await response.json().catch(() => null) : null
   throw new ApiError(body?.detail ?? serverDown())
 }
 
