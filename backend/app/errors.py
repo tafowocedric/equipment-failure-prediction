@@ -17,3 +17,41 @@ class ModelNotReadyError(AppError):
 
     def __init__(self):
         super().__init__("Модель не найдена или повреждена. Переобучите модель в разделе «Администрирование».")
+
+
+FIELD_NAMES_RU = {
+    "machine_id": "Станок",
+    "type": "Тип продукции",
+    "air_temp_k": "Температура воздуха",
+    "process_temp_k": "Температура процесса",
+    "rpm": "Скорость вращения",
+    "torque_nm": "Крутящий момент",
+    "tool_wear_min": "Износ инструмента",
+}
+
+
+def explain_validation_error(error: dict) -> str:
+    """Turn one Pydantic error into a short Russian sentence (Т-10)."""
+    field = FIELD_NAMES_RU.get(str(error["loc"][-1]), str(error["loc"][-1]))
+    kind = error["type"]
+    # The limit that was broken, e.g. {"gt": 0} -> 0
+    ctx = error.get("ctx") or {}
+    bound = next(iter(ctx.values()), None)
+    if isinstance(bound, float) and bound.is_integer():
+        bound = int(bound)
+
+    if kind == "missing":
+        return f"{field}: значение не указано."
+    if kind == "literal_error":
+        return f"{field}: допустимые значения L, M или H."
+    if kind == "greater_than":
+        return f"{field}: значение должно быть больше {bound}."
+    if kind == "greater_than_equal":
+        return f"{field}: значение должно быть не меньше {bound}."
+    if kind == "less_than":
+        return f"{field}: значение должно быть меньше {bound}."
+    if kind == "less_than_equal":
+        return f"{field}: значение должно быть не больше {bound}."
+    if kind in ("float_parsing", "float_type"):
+        return f"{field}: нужно ввести число."
+    return f"{field}: неверное значение."
