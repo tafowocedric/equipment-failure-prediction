@@ -1,0 +1,1 @@
+"""Equipment failure prediction API."""
