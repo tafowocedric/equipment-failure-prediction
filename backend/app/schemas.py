@@ -1,1 +1,33 @@
 """Pydantic request and response models."""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class Reading(BaseModel):
+    """Sensor values of one machine. Limits reject impossible values (ФТ-2, Т-10)."""
+
+    machine_id: str | None = Field(None, max_length=50)
+    type: Literal["L", "M", "H"]
+    air_temp_k: float = Field(gt=200, lt=400)
+    process_temp_k: float = Field(gt=200, lt=400)
+    rpm: float = Field(gt=0, le=10000)
+    torque_nm: float = Field(ge=0, le=200)
+    tool_wear_min: float = Field(ge=0, le=1000)
+
+
+class UnusualSensor(BaseModel):
+    feature: str
+    name_ru: str
+    value: float
+    normal_mean: float
+    z_score: float
+    direction: str
+
+
+class Prediction(BaseModel):
+    probability: float
+    risk: Literal["low", "medium", "high"]
+    risk_ru: str
+    warning: str | None
+    unusual_sensors: list[UnusualSensor]
