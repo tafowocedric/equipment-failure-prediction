@@ -29,7 +29,7 @@ export function FileDrop({ file, onFile, hint }: Props) {
       <input ref={input} type="file" accept=".csv" hidden onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
       {file ? <FileSpreadsheet size={28} className={styles.icon} /> : <UploadCloud size={28} className={styles.icon} />}
       <strong>{file ? file.name : L.fileDrop.empty}</strong>
-      <small>{file ? `${(file.size / 1024).toFixed(0)} ${L.fileDrop.kb}` : (hint ?? L.fileDrop.hint)}</small>
+      <small>{file ? `${Math.max(1, Math.round(file.size / 1024))} ${L.fileDrop.kb}` : (hint ?? L.fileDrop.hint)}</small>
     </div>
   )
 }

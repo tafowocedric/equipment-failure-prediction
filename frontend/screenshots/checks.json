@@ -1,0 +1,44 @@
+{
+  "dashboard_load_ms": [
+    539,
+    556,
+    601,
+    627,
+    600
+  ],
+  "t08_colours": 20,
+  "t13_filter_high": [
+    "Станок-12"
+  ],
+  "t08_charts": 6,
+  "t06_warning": true,
+  "t10_message": [
+    "Скорость вращения: значение должно быть больше 0.",
+    "Крутящий момент: значение не указано."
+  ],
+  "t11_latin_words": {
+    "/": [],
+    "/predict": [
+      "CSV"
+    ],
+    "/history": [
+      "CSV"
+    ],
+    "/model": [
+      "LightGBM",
+      "ROC-AUC",
+      "AUC"
+    ],
+    "/data": [
+      "UCI",
+      "CSV"
+    ],
+    "/admin": [
+      "LightGBM",
+      "ROC-AUC",
+      "CSV",
+      "Machine",
+      "failure"
+    ]
+  }
+}
