@@ -2,6 +2,7 @@
 from fastapi import APIRouter, UploadFile
 
 from app.data.validation import validate_csv
+from app.db import save_prediction
 from app.ml.predict import predict_batch, predict_one
 from app.schemas import BatchPrediction, Prediction, Reading
 
@@ -10,8 +11,10 @@ router = APIRouter(prefix="/predict", tags=["Прогноз"])
 
 @router.post("", response_model=Prediction)
 def predict(reading: Reading):
-    # machine_id is not a model input; it is kept for the history
-    return predict_one(reading.model_dump(exclude={"machine_id"}))
+    # machine_id is not a model input; it is only saved in the history
+    result = predict_one(reading.model_dump(exclude={"machine_id"}))
+    save_prediction(reading.model_dump(), result["probability"], result["risk"])
+    return result
 
 
 @router.post("/batch", response_model=BatchPrediction)
