@@ -11,6 +11,10 @@ class AppError(Exception):
         self.message = message
 
 
+class NotFoundError(AppError):
+    status_code = 404
+
+
 class DataValidationError(AppError):
     # Uploaded file has the wrong format or bad values; message is a list of problems
     status_code = 422
@@ -32,6 +36,7 @@ FIELD_NAMES_RU = {
     "rpm": "Скорость вращения",
     "torque_nm": "Крутящий момент",
     "tool_wear_min": "Износ инструмента",
+    "risk": "Уровень риска",
 }
 
 
@@ -48,7 +53,8 @@ def explain_validation_error(error: dict) -> str:
     if kind == "missing":
         return f"{field}: значение не указано."
     if kind == "literal_error":
-        return f"{field}: допустимые значения L, M или H."
+        allowed = str(ctx.get("expected", "")).replace("'", "").replace(" or ", " или ")
+        return f"{field}: допустимые значения {allowed}."
     if kind == "greater_than":
         return f"{field}: значение должно быть больше {bound}."
     if kind == "greater_than_equal":

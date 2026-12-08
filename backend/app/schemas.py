@@ -1,4 +1,5 @@
 """Pydantic request and response models."""
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -53,3 +54,24 @@ class HistoryItem(BaseModel):
     probability: float
     risk: str
     source: str
+
+
+class MachineState(BaseModel):
+    machine_id: str
+    timestamp: datetime
+    type: str
+    air_temp_k: float
+    process_temp_k: float
+    rpm: float
+    torque_nm: float
+    tool_wear_min: float
+    probability: float
+    risk: str
+    risk_ru: str
+
+
+class FleetOverview(BaseModel):
+    total: int
+    risk_counts: dict[str, int]
+    high_risk_share: float
+    machines: list[MachineState]
