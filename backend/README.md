@@ -2,7 +2,7 @@
 
 FastAPI service with all the logic of the equipment failure prediction system:
 data checks, model training, prediction, history, the simulated machine fleet and admin retraining.
-The Streamlit frontend talks to it over HTTP.
+The React frontend (in `frontend/`) talks to it over HTTP.
 
 ## Quick start
 

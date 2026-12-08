@@ -55,3 +55,13 @@ def test_unknown_machine_and_bad_filter():
     assert client.get("/fleet", params={"risk": "red"}).json() == {
         "detail": ["Уровень риска: допустимые значения low, medium или high."]
     }
+
+
+@needs_model
+@needs_data
+def test_order_by_risk_then_name():
+    # Highest probability first; machines with the same probability keep their number order
+    machines = client.get("/fleet").json()["machines"]
+    keys = [(-m["probability"], m["machine_id"]) for m in machines]
+
+    assert keys == sorted(keys)
