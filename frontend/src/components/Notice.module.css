@@ -1,0 +1,57 @@
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}
+
+.icon {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.body ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.info {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.info .icon {
+  color: var(--accent);
+}
+
+.success {
+  background: var(--low-soft);
+}
+
+.success .icon {
+  color: var(--low);
+}
+
+.warning {
+  background: var(--medium-soft);
+}
+
+.warning .icon {
+  color: var(--medium);
+}
+
+.error {
+  background: var(--high-soft);
+}
+
+.error .icon {
+  color: var(--high);
+}

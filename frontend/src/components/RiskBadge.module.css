@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.s {
+  font-size: 0.75rem;
+}
+
+.l {
+  font-size: 1rem;
+  padding: 0.35em 0.9em;
+}
+
+.dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.low {
+  color: var(--low);
+  background: var(--low-soft);
+}
+
+.medium {
+  color: var(--medium);
+  background: var(--medium-soft);
+}
+
+.high {
+  color: var(--high);
+  background: var(--high-soft);
+}
