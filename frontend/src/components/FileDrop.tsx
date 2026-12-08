@@ -1,5 +1,6 @@
 import { FileSpreadsheet, UploadCloud } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { useI18n } from '../i18n/useI18n'
 import styles from './FileDrop.module.css'
 
 interface Props {
@@ -9,7 +10,8 @@ interface Props {
 }
 
 // Drop a CSV here or click to choose one
-export function FileDrop({ file, onFile, hint = 'CSV до 50 МБ' }: Props) {
+export function FileDrop({ file, onFile, hint }: Props) {
+  const { L } = useI18n()
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
 
@@ -26,8 +28,8 @@ export function FileDrop({ file, onFile, hint = 'CSV до 50 МБ' }: Props) {
     >
       <input ref={input} type="file" accept=".csv" hidden onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
       {file ? <FileSpreadsheet size={28} className={styles.icon} /> : <UploadCloud size={28} className={styles.icon} />}
-      <strong>{file ? file.name : 'Перетащите файл сюда или нажмите, чтобы выбрать'}</strong>
-      <small>{file ? `${(file.size / 1024).toFixed(0)} КБ` : hint}</small>
+      <strong>{file ? file.name : L.fileDrop.empty}</strong>
+      <small>{file ? `${(file.size / 1024).toFixed(0)} ${L.fileDrop.kb}` : (hint ?? L.fileDrop.hint)}</small>
     </div>
   )
 }

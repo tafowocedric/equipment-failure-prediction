@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import { AnimatePresence, motion, type PanInfo } from 'motion/react'
 import { useEffect, type ReactNode } from 'react'
+import { useI18n } from '../i18n/useI18n'
 import { spring, springSheet } from '../lib/motion'
 import styles from './Sheet.module.css'
 
@@ -13,6 +14,7 @@ interface Props {
 
 // Side panel: slides in from the right and leaves the same way; drag it right to close
 export function Sheet({ open, onClose, title, children }: Props) {
+  const { L } = useI18n()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -44,7 +46,7 @@ export function Sheet({ open, onClose, title, children }: Props) {
           >
             <header className={styles.header}>
               <h2>{title}</h2>
-              <button className={styles.close} onClick={onClose} aria-label="Закрыть"><X size={18} /></button>
+              <button className={styles.close} onClick={onClose} aria-label={L.close}><X size={18} /></button>
             </header>
             <div className={styles.body}>{children}</div>
           </motion.aside>

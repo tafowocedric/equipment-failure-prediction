@@ -73,6 +73,12 @@
   position: relative;
 }
 
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .status {
   display: flex;
   align-items: center;
@@ -96,7 +102,7 @@
   box-shadow: 0 0 0 3px var(--low-soft);
 }
 
-.status[data-state='no-model'] .statusDot {
+.status[data-state='noModel'] .statusDot {
   background: var(--medium);
 }
 
@@ -130,6 +136,10 @@
   .brand span,
   .status {
     display: none;
+  }
+
+  .footer {
+    flex-direction: row;
   }
 
   .links {
