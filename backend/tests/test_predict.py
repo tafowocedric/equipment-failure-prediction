@@ -22,6 +22,7 @@ WORN = {
     "torque_nm": 65.0,
     "tool_wear_min": 225,
 }
+
 needs_model = pytest.mark.skipif(not config.MODEL_PATH.exists(), reason="run python -m app.ml.train first")
 
 
