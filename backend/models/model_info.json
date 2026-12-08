@@ -1,0 +1,194 @@
+{
+  "model_name": "LightGBM",
+  "threshold": 0.7,
+  "metrics": {
+    "threshold": 0.7,
+    "precision": 0.9492,
+    "recall": 0.8235,
+    "f1": 0.8819,
+    "roc_auc": 0.9812,
+    "confusion": {
+      "tn": 1929,
+      "fp": 3,
+      "fn": 12,
+      "tp": 56
+    }
+  },
+  "comparison": [
+    {
+      "model": "Логистическая регрессия",
+      "train_seconds": 0.066,
+      "tuned": {
+        "threshold": 0.56,
+        "precision": 0.2,
+        "recall": 0.8382,
+        "f1": 0.3229,
+        "roc_auc": 0.9385,
+        "confusion": {
+          "tn": 1704,
+          "fp": 228,
+          "fn": 11,
+          "tp": 57
+        }
+      },
+      "at_high_risk": {
+        "threshold": 0.7,
+        "precision": 0.2842,
+        "recall": 0.7941,
+        "f1": 0.4186,
+        "roc_auc": 0.9385,
+        "confusion": {
+          "tn": 1796,
+          "fp": 136,
+          "fn": 14,
+          "tp": 54
+        }
+      }
+    },
+    {
+      "model": "Случайный лес",
+      "train_seconds": 0.629,
+      "tuned": {
+        "threshold": 0.64,
+        "precision": 0.9474,
+        "recall": 0.7941,
+        "f1": 0.864,
+        "roc_auc": 0.9803,
+        "confusion": {
+          "tn": 1929,
+          "fp": 3,
+          "fn": 14,
+          "tp": 54
+        }
+      },
+      "at_high_risk": {
+        "threshold": 0.7,
+        "precision": 0.9643,
+        "recall": 0.7941,
+        "f1": 0.871,
+        "roc_auc": 0.9803,
+        "confusion": {
+          "tn": 1930,
+          "fp": 2,
+          "fn": 14,
+          "tp": 54
+        }
+      }
+    },
+    {
+      "model": "LightGBM",
+      "train_seconds": 0.705,
+      "tuned": {
+        "threshold": 0.82,
+        "precision": 0.9492,
+        "recall": 0.8235,
+        "f1": 0.8819,
+        "roc_auc": 0.9812,
+        "confusion": {
+          "tn": 1929,
+          "fp": 3,
+          "fn": 12,
+          "tp": 56
+        }
+      },
+      "at_high_risk": {
+        "threshold": 0.7,
+        "precision": 0.9492,
+        "recall": 0.8235,
+        "f1": 0.8819,
+        "roc_auc": 0.9812,
+        "confusion": {
+          "tn": 1929,
+          "fp": 3,
+          "fn": 12,
+          "tp": 56
+        }
+      }
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "power_w",
+      "share": 0.1499
+    },
+    {
+      "feature": "rpm",
+      "share": 0.1403
+    },
+    {
+      "feature": "tool_wear_min",
+      "share": 0.1286
+    },
+    {
+      "feature": "torque_nm",
+      "share": 0.1247
+    },
+    {
+      "feature": "wear_x_torque",
+      "share": 0.1184
+    },
+    {
+      "feature": "temp_diff_k",
+      "share": 0.1134
+    },
+    {
+      "feature": "process_temp_k",
+      "share": 0.0985
+    },
+    {
+      "feature": "air_temp_k",
+      "share": 0.0878
+    },
+    {
+      "feature": "type_L",
+      "share": 0.0159
+    },
+    {
+      "feature": "type_M",
+      "share": 0.0129
+    },
+    {
+      "feature": "type_H",
+      "share": 0.0096
+    }
+  ],
+  "normal_reference": {
+    "air_temp_k": {
+      "mean": 299.9732953810325,
+      "std": 1.9873131566616298
+    },
+    "process_temp_k": {
+      "mean": 309.9947470565403,
+      "std": 1.4821333602022355
+    },
+    "rpm": {
+      "mean": 1540.7112174925605,
+      "std": 168.9446475123276
+    },
+    "torque_nm": {
+      "mean": 39.64684952775262,
+      "std": 9.516436865995724
+    },
+    "tool_wear_min": {
+      "mean": 106.50329926251779,
+      "std": 62.86013443983887
+    },
+    "temp_diff_k": {
+      "mean": 10.021451675507828,
+      "std": 0.9875193810636296
+    },
+    "power_w": {
+      "mean": 6247.277993838702,
+      "std": 1015.3458543050184
+    },
+    "wear_x_torque": {
+      "mean": 4204.598654418424,
+      "std": 2699.2342799313037
+    }
+  },
+  "rows": {
+    "train": 8000,
+    "test": 2000
+  },
+  "trained_at": "2026-12-08T04:57:06"
+}
