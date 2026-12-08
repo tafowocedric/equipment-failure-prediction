@@ -31,3 +31,10 @@ class Prediction(BaseModel):
     risk_ru: str
     warning: str | None
     unusual_sensors: list[UnusualSensor]
+
+
+class BatchPrediction(BaseModel):
+    rows: int
+    risk_counts: dict[str, int]
+    high_risk_share: float
+    results: list[dict]
