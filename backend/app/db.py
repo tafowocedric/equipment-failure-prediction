@@ -70,8 +70,9 @@ def get_history(machine_id: str | None = None, source: str | None = None, limit:
     """Newest first, optionally for one machine or one source only."""
     filters, params = [], []
     if machine_id:
-        filters.append("machine_id = ?")
-        params.append(machine_id)
+        # Part of the name is enough: "Станок-0" finds Станок-01 … Станок-09
+        filters.append("machine_id LIKE ?")
+        params.append(f"%{machine_id}%")
     if source:
         filters.append("source = ?")
         params.append(source)

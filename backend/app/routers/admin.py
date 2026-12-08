@@ -5,6 +5,7 @@ from fastapi import APIRouter, Header, UploadFile
 
 from app import config
 from app.errors import AppError
+from app.i18n import tr
 from app.ml.retrain import retrain
 
 router = APIRouter(prefix="/admin", tags=["Администрирование"])
@@ -14,7 +15,7 @@ class WrongPasswordError(AppError):
     status_code = 401
 
     def __init__(self):
-        super().__init__("Неверный пароль администратора.")
+        super().__init__(tr("wrong_password"))
 
 
 def check_password(password: str | None) -> None:
