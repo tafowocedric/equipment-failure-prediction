@@ -20,7 +20,10 @@ def machine_name(number: int) -> str:
 @lru_cache(maxsize=1)
 def build_fleet() -> pd.DataFrame:
     """All readings with machine, timestamp, probability and risk. Built once."""
-    df = pd.read_csv(config.DATA_PATH).rename(columns=RENAME).sort_values("udi")
+    df = pd.read_csv(config.DATA_PATH, encoding="utf-8-sig").rename(columns=RENAME)
+    # An uploaded file may have no UDI column; then the file order is used
+    if "udi" in df:
+        df = df.sort_values("udi")
     per_machine = len(df) // config.FLEET_SIZE
     df = df.head(per_machine * config.FLEET_SIZE).reset_index(drop=True)
 
