@@ -60,13 +60,14 @@ def train(data_path: Path = config.DATA_PATH) -> dict:
     )
     results, fitted = compare_models(X_train, X_test, y_train, y_test)
 
-    # Best = highest F1 at the tuned threshold
-    best = max(results, key=lambda r: r["tuned"]["f1"])
+    # "Высокий риск" (> 70%) means failure expected, so models are judged at that cut-off.
+    # The tuned threshold stays in the comparison to show it gives no extra gain.
+    best = max(results, key=lambda r: r["at_high_risk"]["f1"])
     model = fitted[best["model"]]
     info = {
         "model_name": best["model"],
-        "threshold": best["tuned"]["threshold"],
-        "metrics": best["tuned"],
+        "threshold": config.RISK_HIGH,
+        "metrics": best["at_high_risk"],
         "comparison": results,
         "feature_importance": feature_importance(model),
         "normal_reference": normal_reference(X_train, y_train),
@@ -83,7 +84,6 @@ def train(data_path: Path = config.DATA_PATH) -> dict:
 if __name__ == "__main__":
     info = train()
     for r in info["comparison"]:
-        t = r["tuned"]
-        print(f"{r['model']:25s} thr={t['threshold']:.2f} P={t['precision']:.3f} "
-              f"R={t['recall']:.3f} F1={t['f1']:.3f} AUC={t['roc_auc']:.3f}")
+        t = r["at_high_risk"]
+        print(f"{r['model']:25s} thr={t['threshold']:.2f} P={t['precision']:.3f} R={t['recall']:.3f} F1={t['f1']:.3f} AUC={t['roc_auc']:.3f}")
     print("Best:", info["model_name"], "saved to", config.MODEL_PATH)

@@ -30,7 +30,12 @@ def make_pipeline(classifier, scale: bool) -> Pipeline:
 
 def build_models(pos_weight: float) -> dict[str, Pipeline]:
     """Class weights handle the imbalance (ФТ-7); pos_weight = normal / failure count."""
-    logreg = LogisticRegression(class_weight="balanced", max_iter=2000, random_state=SEED)
+    logreg = LogisticRegression(
+        class_weight="balanced",
+        max_iter=2000,
+        random_state=SEED
+    )
+
     forest = RandomForestClassifier(
         n_estimators=300,
         min_samples_leaf=2,
@@ -38,6 +43,7 @@ def build_models(pos_weight: float) -> dict[str, Pipeline]:
         n_jobs=-1,
         random_state=SEED,
     )
+
     boosting = lgb.LGBMClassifier(
         n_estimators=400,
         learning_rate=0.05,
