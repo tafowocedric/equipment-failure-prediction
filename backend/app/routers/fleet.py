@@ -11,10 +11,7 @@ router = APIRouter(prefix="/fleet", tags=["Оборудование"])
 
 
 @router.get("", response_model=FleetOverview)
-def overview(
-    risk: Literal["low", "medium", "high"] | None = None,
-    type: Literal["L", "M", "H"] | None = None,
-):
+def overview(risk: Literal["low", "medium", "high"] | None = None, type: Literal["L", "M", "H"] | None = None):
     # Stats are for the whole fleet; filters only change the list (ФТ-16, ФТ-18)
     state = latest_state()
     counts = state["risk"].value_counts()

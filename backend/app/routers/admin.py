@@ -30,10 +30,7 @@ def login(x_admin_password: str | None = Header(None)):
 
 
 @router.post("/retrain")
-async def retrain_model(
-    file: UploadFile | None = None,
-    x_admin_password: str | None = Header(None),
-):
+async def retrain_model(file: UploadFile | None = None, x_admin_password: str | None = Header(None)):
     """Without a file the model is retrained on the current dataset."""
     check_password(x_admin_password)
     content = await file.read() if file else None
