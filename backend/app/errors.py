@@ -6,9 +6,14 @@ class AppError(Exception):
 
     status_code = 400
 
-    def __init__(self, message: str):
+    def __init__(self, message: str | list[str]):
         super().__init__(message)
         self.message = message
+
+
+class DataValidationError(AppError):
+    # Uploaded file has the wrong format or bad values; message is a list of problems
+    status_code = 422
 
 
 class ModelNotReadyError(AppError):
