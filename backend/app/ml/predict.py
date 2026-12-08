@@ -7,6 +7,7 @@ import pandas as pd
 
 from app import config
 from app.errors import ModelNotReadyError
+from app.i18n import tr
 from app.ml.features import FEATURE_NAMES_RU, INPUT_COLUMNS, add_features
 
 RISK_LABELS_RU = {
@@ -14,7 +15,6 @@ RISK_LABELS_RU = {
     "medium": "Средний риск",
     "high": "Высокий риск",
 }
-HIGH_RISK_WARNING = "Внимание! Высокий риск отказа. Рекомендуется проверить оборудование."
 
 
 @lru_cache(maxsize=1)
@@ -48,7 +48,7 @@ def unusual_sensors(row: pd.Series, reference: dict, top: int = 3) -> list[dict]
             "value": round(float(row[name]), 2),
             "normal_mean": round(ref["mean"], 2),
             "z_score": round(float(z), 2),
-            "direction": "выше нормы" if z > 0 else "ниже нормы",
+            "direction": tr("above_normal") if z > 0 else tr("below_normal"),
         })
     return sorted(scores, key=lambda s: abs(s["z_score"]), reverse=True)[:top]
 
@@ -74,6 +74,6 @@ def predict_one(reading: dict) -> dict:
         "probability": float(result["probability"]),
         "risk": result["risk"],
         "risk_ru": result["risk_ru"],
-        "warning": HIGH_RISK_WARNING if result["risk"] == "high" else None,
+        "warning": tr("high_risk_warning") if result["risk"] == "high" else None,
         "unusual_sensors": unusual_sensors(features, info["normal_reference"]),
     }
