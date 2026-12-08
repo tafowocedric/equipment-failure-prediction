@@ -5,12 +5,14 @@ from fastapi.responses import JSONResponse
 
 from app import config
 from app.errors import AppError, explain_validation_error
-from app.routers import fleet, history, predict
+from app.routers import data, fleet, history, model, predict
 
 app = FastAPI(title="Прогнозирование отказов оборудования", version="0.1.0")
 app.include_router(predict.router)
 app.include_router(history.router)
 app.include_router(fleet.router)
+app.include_router(model.router)
+app.include_router(data.router)
 
 
 @app.exception_handler(AppError)

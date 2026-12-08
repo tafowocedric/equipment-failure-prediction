@@ -21,6 +21,7 @@ RENAME = {
 }
 
 TARGET = "failure"
+FAILURE_MODES = ["twf", "hdf", "pwf", "osf", "rnf"]
 SENSORS = ["air_temp_k", "process_temp_k", "rpm", "torque_nm", "tool_wear_min"]
 INPUT_COLUMNS = ["type"] + SENSORS
 ENGINEERED = ["temp_diff_k", "power_w", "wear_x_torque"]

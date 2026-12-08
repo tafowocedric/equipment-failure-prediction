@@ -6,11 +6,13 @@ from pydantic import ValidationError
 
 from app import config
 from app.errors import DataValidationError, explain_validation_error
-from app.ml.features import INPUT_COLUMNS, RENAME
+from app.ml.features import FAILURE_MODES, INPUT_COLUMNS, RENAME, TARGET
 from app.schemas import Reading
 
 MAX_MESSAGES = 20
 ID_COLUMNS = ["machine_id", "udi", "product_id"]
+# Label columns are kept for the summary only, they are never model inputs
+LABEL_COLUMNS = [TARGET] + FAILURE_MODES
 
 
 def read_csv(filename: str, content: bytes) -> pd.DataFrame:
@@ -58,4 +60,5 @@ def validate_csv(filename: str, content: bytes) -> pd.DataFrame:
         raise DataValidationError(problems)
 
     ids = [c for c in ID_COLUMNS if c in df.columns]
-    return df[ids + INPUT_COLUMNS]
+    labels = [c for c in LABEL_COLUMNS if c in df.columns]
+    return df[ids + INPUT_COLUMNS + labels]
