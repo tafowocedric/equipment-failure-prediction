@@ -1,0 +1,91 @@
+{
+  "model_name": "LightGBM",
+  "threshold": 0.82,
+  "risk_levels": {
+    "low_below": 0.3,
+    "high_above": 0.7
+  },
+  "input_columns": [
+    "type",
+    "air_temp_k",
+    "process_temp_k",
+    "rpm",
+    "torque_nm",
+    "tool_wear_min"
+  ],
+  "features": [
+    "air_temp_k",
+    "process_temp_k",
+    "rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "temp_diff_k",
+    "power_w",
+    "wear_x_torque",
+    "type_L",
+    "type_M",
+    "type_H"
+  ],
+  "metrics_test": {
+    "precision": 0.9492,
+    "recall": 0.8235,
+    "f1": 0.8819,
+    "roc_auc": 0.9812
+  },
+  "confusion_matrix_test": {
+    "tn": 1929,
+    "fp": 3,
+    "fn": 12,
+    "tp": 56
+  },
+  "targets": {
+    "recall": 0.8,
+    "roc_auc": 0.9
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 8000,
+    "test_rows": 2000
+  },
+  "normal_reference": {
+    "air_temp_k": {
+      "mean": 299.9732953810325,
+      "std": 1.9873131566616298
+    },
+    "process_temp_k": {
+      "mean": 309.9947470565403,
+      "std": 1.4821333602022355
+    },
+    "rpm": {
+      "mean": 1540.7112174925605,
+      "std": 168.9446475123276
+    },
+    "torque_nm": {
+      "mean": 39.64684952775262,
+      "std": 9.516436865995724
+    },
+    "tool_wear_min": {
+      "mean": 106.50329926251779,
+      "std": 62.86013443983887
+    },
+    "temp_diff_k": {
+      "mean": 10.021451675507828,
+      "std": 0.9875193810636296
+    },
+    "power_w": {
+      "mean": 6247.277993838702,
+      "std": 1015.3458543050184
+    },
+    "wear_x_torque": {
+      "mean": 4204.598654418424,
+      "std": 2699.2342799313037
+    }
+  },
+  "trained_at": "2026-12-08T01:40:53",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.1.2"
+  }
+}
