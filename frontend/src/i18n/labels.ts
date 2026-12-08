@@ -23,7 +23,7 @@ export const LABELS = {
       type_M: 'Тип M',
       type_H: 'Тип H',
     },
-    types: { L: 'L — низкое', M: 'M — среднее', H: 'H — высокое' },
+    types: { L: 'L (низкое)', M: 'M (среднее)', H: 'H (высокое)' },
     sources: { manual: 'Ручной ввод', batch: 'Файл CSV' },
     models: {} as Record<string, string>,
     direction: { above: 'выше нормы', below: 'ниже нормы' },
@@ -58,7 +58,7 @@ export const LABELS = {
       type_M: 'Type M',
       type_H: 'Type H',
     },
-    types: { L: 'L — low', M: 'M — medium', H: 'H — high' },
+    types: { L: 'L (low)', M: 'M (medium)', H: 'H (high)' },
     sources: { manual: 'Manual input', batch: 'CSV file' },
     // Model names come from the backend in Russian
     models: {

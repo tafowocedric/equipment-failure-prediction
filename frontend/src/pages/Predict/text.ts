@@ -11,7 +11,7 @@ export const text: Texts<{
 }> = {
   ru: {
     title: 'Прогноз',
-    subtitle: 'Модель оценивает вероятность отказа станка. Риск: низкий — меньше 30%, средний — от 30 до 70%, высокий — больше 70% (ожидается отказ).',
+    subtitle: 'Модель оценивает вероятность отказа станка. Низкий риск: меньше 30%, средний: от 30 до 70%, высокий: больше 70% (ожидается отказ).',
     modes: { single: 'Один станок', batch: 'Файл CSV', label: 'Режим прогноза' },
     form: {
       title: 'Показания станка',
@@ -31,11 +31,11 @@ export const text: Texts<{
       saved: 'Прогноз сохранён в истории.',
       probability: 'вероятность отказа',
       warningTitle: 'Внимание',
-      warning: 'Высокий риск отказа. Остановите станок и проверьте его, в первую очередь — необычные показания ниже.',
+      warning: 'Высокий риск отказа. Рекомендуется остановить станок и проверить его. Начните с необычных показаний ниже.',
     },
     unusual: {
       title: 'Необычные показания',
-      reading: (value, mean, direction) => `${value} при норме ${mean} — ${direction}`,
+      reading: (value, mean, direction) => `${value} при норме ${mean}, ${direction}`,
       caption: 'Отклонение от нормальной работы станков (z-оценка).',
     },
     batch: {
@@ -59,7 +59,7 @@ export const text: Texts<{
   },
   en: {
     title: 'Prediction',
-    subtitle: 'The model estimates the probability that a machine fails. Risk: low — under 30%, medium — 30 to 70%, high — over 70% (failure expected).',
+    subtitle: 'The model estimates the probability that a machine fails. Low risk: under 30%, medium: 30 to 70%, high: over 70% (failure expected).',
     modes: { single: 'One machine', batch: 'CSV file', label: 'Prediction mode' },
     form: {
       title: 'Machine readings',
@@ -83,7 +83,7 @@ export const text: Texts<{
     },
     unusual: {
       title: 'Unusual readings',
-      reading: (value, mean, direction) => `${value} vs normal ${mean} — ${direction}`,
+      reading: (value, mean, direction) => `${value} vs normal ${mean}, ${direction}`,
       caption: 'Deviation from normal machine operation (z-score).',
     },
     batch: {
