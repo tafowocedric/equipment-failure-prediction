@@ -1,4 +1,5 @@
-"""Clear error messages in Russian (НФТ-8)."""
+"""Clear error messages in the request language, Russian by default (НФТ-8)."""
+from app.i18n import has, tr
 
 
 class AppError(Exception):
@@ -25,44 +26,31 @@ class ModelNotReadyError(AppError):
     status_code = 503
 
     def __init__(self):
-        super().__init__("Модель не найдена или повреждена. Переобучите модель в разделе «Администрирование».")
+        super().__init__(tr("model_not_ready"))
 
 
-FIELD_NAMES_RU = {
-    "machine_id": "Станок",
-    "type": "Тип продукции",
-    "air_temp_k": "Температура воздуха",
-    "process_temp_k": "Температура процесса",
-    "rpm": "Скорость вращения",
-    "torque_nm": "Крутящий момент",
-    "tool_wear_min": "Износ инструмента",
-    "risk": "Уровень риска",
+VALIDATION_KEYS = {
+    "missing": "value_missing",
+    "greater_than": "value_gt",
+    "greater_than_equal": "value_ge",
+    "less_than": "value_lt",
+    "less_than_equal": "value_le",
+    "float_parsing": "value_number",
+    "float_type": "value_number",
 }
 
 
 def explain_validation_error(error: dict) -> str:
-    """Turn one Pydantic error into a short Russian sentence (Т-10)."""
-    field = FIELD_NAMES_RU.get(str(error["loc"][-1]), str(error["loc"][-1]))
+    """Turn one Pydantic error into a short sentence in the request language (Т-10)."""
+    name = str(error["loc"][-1])
+    field = tr(f"field.{name}") if has(f"field.{name}") else name
     kind = error["type"]
     # The limit that was broken, e.g. {"gt": 0} -> 0
     ctx = error.get("ctx") or {}
     bound = next(iter(ctx.values()), None)
     if isinstance(bound, float) and bound.is_integer():
         bound = int(bound)
-
-    if kind == "missing":
-        return f"{field}: значение не указано."
     if kind == "literal_error":
-        allowed = str(ctx.get("expected", "")).replace("'", "").replace(" or ", " или ")
-        return f"{field}: допустимые значения {allowed}."
-    if kind == "greater_than":
-        return f"{field}: значение должно быть больше {bound}."
-    if kind == "greater_than_equal":
-        return f"{field}: значение должно быть не меньше {bound}."
-    if kind == "less_than":
-        return f"{field}: значение должно быть меньше {bound}."
-    if kind == "less_than_equal":
-        return f"{field}: значение должно быть не больше {bound}."
-    if kind in ("float_parsing", "float_type"):
-        return f"{field}: нужно ввести число."
-    return f"{field}: неверное значение."
+        allowed = str(ctx.get("expected", "")).replace("'", "").replace(" or ", f" {tr('or')} ")
+        return tr("value_allowed", field=field, allowed=allowed)
+    return tr(VALIDATION_KEYS.get(kind, "value_wrong"), field=field, bound=bound)

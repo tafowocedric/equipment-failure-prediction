@@ -7,6 +7,7 @@ from app import config
 from app.data.fleet import build_fleet
 from app.data.validation import validate_csv
 from app.errors import DataValidationError
+from app.i18n import tr
 from app.ml.features import TARGET
 from app.ml.predict import load_model
 from app.ml.train import train
@@ -18,11 +19,11 @@ def check_training_file(filename: str, content: bytes) -> None:
     # Training needs the failure column with 0/1 and enough failures for cross-validation
     data = validate_csv(filename, content)
     if TARGET not in data:
-        raise DataValidationError(["Для обучения нужен столбец «Machine failure» (0 или 1)."])
+        raise DataValidationError([tr("need_target")])
     if not data[TARGET].isin([0, 1]).all():
-        raise DataValidationError(["Столбец «Machine failure» должен содержать только 0 и 1."])
+        raise DataValidationError([tr("target_values")])
     if data[TARGET].sum() < MIN_FAILURES:
-        raise DataValidationError([f"Слишком мало отказов для обучения, нужно не меньше {MIN_FAILURES}."])
+        raise DataValidationError([tr("too_few_failures", count=MIN_FAILURES)])
 
 
 def retrain(filename: str | None = None, content: bytes | None = None) -> dict:

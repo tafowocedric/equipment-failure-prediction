@@ -5,6 +5,7 @@ from fastapi import APIRouter
 
 from app.data.fleet import latest_state, machine_readings
 from app.errors import NotFoundError
+from app.i18n import tr
 from app.schemas import FleetOverview, MachineState
 
 router = APIRouter(prefix="/fleet", tags=["Оборудование"])
@@ -35,5 +36,5 @@ def readings(machine_id: str, limit: int = 144):
     # Default 144 readings = the last 24 hours at one reading every 10 minutes
     data = machine_readings(machine_id, limit)
     if data.empty:
-        raise NotFoundError(f"Станок «{machine_id}» не найден.")
+        raise NotFoundError(tr("machine_not_found", machine_id=machine_id))
     return data.to_dict("records")
